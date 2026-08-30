@@ -26,6 +26,9 @@ MODULE_TIMEOUT_SECONDS = 120
 
 # name -> importable module path, run as `python -m <path>`
 MODULES: dict[str, str] = {
+    "strategy.sma_cross": "strategy.sma_cross",
+    "risk.position_sizing": "risk.position_sizing",
+    "execution.order_intent": "execution.order_intent",
     "data_pipeline.models": "data_pipeline.models",
     "data_pipeline.storage": "data_pipeline.storage",
     "data_pipeline.timestamp_rules": "data_pipeline.timestamp_rules",

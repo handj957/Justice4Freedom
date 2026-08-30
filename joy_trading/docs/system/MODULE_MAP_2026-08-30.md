@@ -29,6 +29,18 @@ JoyTrading 모듈 리팩터링의 모듈 지도. 이 문서는 `Justice4Freedom`
   공개 API가 `HTTP 451`(지역 제한)로 차단된다. `fetch_binance.py` 는 이를 SKIP으로
   정직하게 보고하도록 설계했다 (§0 참고, 0으로 채우지 않음).
 
+## 3-0. 모듈 구성 (strategy / risk / execution — 1~3단계, 2026-08-30 추가)
+
+"저장소에 빠진 것들을 채워달라"는 요청에 따라, data_pipeline만 있고 나머지가 없던
+공백을 같은 원칙(조회·계산 전용, standalone 실행, self-test)으로 채웠다. 자세한 기록은
+`MODULE_REFACTOR_LOG.md` §7 참고.
+
+| 파일 | 역할 |
+|---|---|
+| `strategy/sma_cross.py` | SMA 교차 신호 생성 (순수 계산) |
+| `risk/position_sizing.py` | 고정비율 포지션 사이징 + 노출 한도 검사 |
+| `execution/order_intent.py` | 주문 의도 생성 — **dry-run 전용, 실거래소 호출 없음** |
+
 ## 3. 모듈 구성 (data_pipeline)
 
 | 파일 | 역할 |
