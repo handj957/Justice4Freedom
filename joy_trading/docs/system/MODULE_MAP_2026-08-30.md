@@ -97,3 +97,24 @@ self-test)으로 구현했다. 자세한 기록은 `MODULE_REFACTOR_LOG.md` §9 
 
 `_common.py`를 제외한 3개 파일 모두 `python -m indicators.<name>` 으로 단독
 실행 가능하며 `tools/selfcheck.py` 의 `MODULES` 에 등록되어 있다.
+
+## 7. 모듈 구성 (strategy_core / market_regime — 6단계, 2026-08-31 추가)
+
+원 지시서는 6단계에 36개 파일(strategy_core + market_regime 합산)을 전제했으나,
+§1~§2, §6과 같은 이유로 이 저장소는 그 규모를 재현하지 않는다. 대신
+`indicators/` 위에서 실제로 신호 품질을 개선하는 두 계층 — 시장 상태(레짐)
+분류와 그 레짐/보조 지표로 전략 신호를 걸러내는 합성 계층 — 을 같은 원칙으로
+구현했다. 자세한 기록은 `MODULE_REFACTOR_LOG.md` §10 참고.
+
+| 파일 | 역할 |
+|---|---|
+| `market_regime/volatility_regime.py` | ATR 대 자기 자신의 이동평균 비율로 LOW/NORMAL/HIGH 변동성 분류 |
+| `market_regime/trend_regime.py` | fast/slow SMA 스프레드로 TREND_UP/TREND_DOWN/RANGING 분류 |
+| `strategy_core/rsi_confirmation.py` | RSI로 `strategy.sma_cross` 신호를 확인 — 과매수 상태의 BUY, 과매도 상태의 SELL을 HOLD로 강등 |
+| `strategy_core/regime_gate.py` | 변동성 HIGH/UNKNOWN 구간과 추세 역행 신호를 HOLD로 차단 |
+
+4개 파일 모두 `python -m <package>.<name>` 으로 단독 실행 가능하며
+`tools/selfcheck.py` 의 `MODULES` 에 등록되어 있다. `market_regime` 두 모듈은
+`indicators/`만 의존하고, `strategy_core` 두 모듈은 `strategy/sma_cross.py`
+신호를 입력으로 받아 걸러낼 뿐 신호를 새로 만들지 않는다 (순수 계산, 조회·쓰기
+없음 원칙 유지).

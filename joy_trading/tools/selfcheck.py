@@ -40,6 +40,10 @@ MODULES: dict[str, str] = {
     "indicators.moving_average": "indicators.moving_average",
     "indicators.momentum": "indicators.momentum",
     "indicators.volatility": "indicators.volatility",
+    "market_regime.volatility_regime": "market_regime.volatility_regime",
+    "market_regime.trend_regime": "market_regime.trend_regime",
+    "strategy_core.rsi_confirmation": "strategy_core.rsi_confirmation",
+    "strategy_core.regime_gate": "strategy_core.regime_gate",
 }
 
 SKIP_EXIT_CODE = 2
