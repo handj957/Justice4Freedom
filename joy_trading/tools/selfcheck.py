@@ -37,6 +37,9 @@ MODULES: dict[str, str] = {
     "data_pipeline.watchlist": "data_pipeline.watchlist",
     "data_pipeline.fetch_binance": "data_pipeline.fetch_binance",
     "data_pipeline.store_integrity": "data_pipeline.store_integrity",
+    "indicators.moving_average": "indicators.moving_average",
+    "indicators.momentum": "indicators.momentum",
+    "indicators.volatility": "indicators.volatility",
 }
 
 SKIP_EXIT_CODE = 2

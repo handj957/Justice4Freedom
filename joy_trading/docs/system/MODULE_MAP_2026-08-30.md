@@ -79,3 +79,21 @@ SKIP으로 보고한다 — "검사할 게 없다"와 "검사했더니 통과했
 | 야후 분봉 60일 한계 / 주식 4h 세션 불일치 | **해당 없음** — 이번 빌드는 암호화폐(바이낸스)만 다룸 (§2 범위 축소 참고) |
 | 워치리스트 밖 사(死)데이터 | **탐지 구현** — `watchlist.dead_symbols()`. 자동 삭제는 하지 않고 보고만 함 (조회 전용 원칙) |
 | 신규 심볼 하루 뒤처짐 | **탐지 구현** — `watchlist.lagging_new_symbols()`. grace_hours 초과 시 지연 시간을 명시해 보고 |
+
+## 6. 모듈 구성 (indicators — 5단계, 2026-08-31 추가)
+
+원 지시서는 5단계(indicators)로 33개 파일을 전제했으나, 이 저장소는 §1~§2에서
+기록한 대로 사전 데이터·이전 단계 코드가 전혀 없는 상태에서 새로 시작했으므로
+그 규모를 그대로 재현하지 않는다. 대신 `data_pipeline.models.Bar` 시계열 위에서
+동작하는, 실제로 쓰이는 지표 계산을 같은 원칙(조회·계산 전용, standalone 실행,
+self-test)으로 구현했다. 자세한 기록은 `MODULE_REFACTOR_LOG.md` §9 참고.
+
+| 파일 | 역할 |
+|---|---|
+| `indicators/_common.py` | 단일 시리즈·오름차순 정렬 검증 (공유 헬퍼, selfcheck 미등록 — `data_pipeline/selfcheck_util.py`와 동일한 이유) |
+| `indicators/moving_average.py` | SMA, EMA |
+| `indicators/momentum.py` | RSI(Wilder), MACD(EMA 기반, 시그널선 포함) |
+| `indicators/volatility.py` | ATR(Wilder), 볼린저 밴드 |
+
+`_common.py`를 제외한 3개 파일 모두 `python -m indicators.<name>` 으로 단독
+실행 가능하며 `tools/selfcheck.py` 의 `MODULES` 에 등록되어 있다.
